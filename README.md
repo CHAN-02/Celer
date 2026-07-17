@@ -1,6 +1,6 @@
 # Celer
 
-Sistema backend diseñado para [aquí escribe brevemente para qué sirve tu app, ej: la gestión de reportes ciudadanos].
+Sistema backend diseñado para la administración integral de pedidos en tiendas de comida. La aplicación permite gestionar el flujo de órdenes desde su recepción hasta la entrega, asegurando que los repartidores realicen el proceso de distribución correctamente.
 
 ## Arquitectura del Proyecto
 Este proyecto sigue una arquitectura de capas para garantizar la escalabilidad y el mantenimiento del código:
