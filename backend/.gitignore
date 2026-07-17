@@ -1,0 +1,4 @@
+# Ignorar carpetas y archivos innecesarios
+node_modules/
+.env
+.DS_Store
