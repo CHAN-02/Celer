@@ -20,4 +20,7 @@ Este proyecto sigue una arquitectura de capas para garantizar la escalabilidad y
 
 ## Cómo ejecutar el proyecto
 1. Instalar dependencias: `npm install`
-2. Ejecutar en modo desarrollo: `npm run dev`
+2. Ejecutar en modo desarrollo: `npm run dev`## Estructura del Proyecto 
+- frontend/web: Aplicacion web para administradores (Disenos de Stitch). 
+- frontend/web/vistas/inicio.html: Vista de inicio (Dashboard) para administradores. 
+- frontend/web/vistas/auth.html: Vista de inicio de sesion y registro para administradores. 

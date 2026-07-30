@@ -1,0 +1,395 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Celer | Logistics Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFCF8; /* Light cream/ivory background */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 10px;
+        }
+        .kanban-column {
+            min-width: 280px;
+        }
+        .order-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001a42",
+                        "tertiary": "#924700",
+                        "on-surface": "#191b23",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-fixed": "#111c2d",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#311400",
+                        "surface": "#f9f9ff",
+                        "secondary-container": "#d5e0f8",
+                        "on-secondary-container": "#586377",
+                        "background": "#fdfcf8",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface-container-low": "#f2f3fd",
+                        "secondary-fixed": "#d8e3fb",
+                        "inverse-on-surface": "#eff0fa",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-secondary": "#ffffff",
+                        "error": "#E53935",
+                        "outline-variant": "#c2c6d6",
+                        "outline": "#727785",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191b23",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-tint": "#005ac2",
+                        "tertiary-container": "#FF9800",
+                        "surface-dim": "#d8d9e3",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-surface-variant": "#424754",
+                        "on-primary-fixed-variant": "#004395",
+                        "inverse-primary": "#adc6ff",
+                        "on-error": "#ffffff",
+                        "secondary": "#545f73",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-surface": "#2e3038",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#fefcff",
+                        "primary-fixed": "#d8e2ff",
+                        "primary": "#0058be",
+                        "primary-container": "#2170e4",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e6e7f2",
+                        "surface-variant": "#e1e2ec",
+                        "surface-container": "#ecedf7",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-container-highest": "#e1e2ec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "8px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "data-tabular": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="overflow-hidden">
+<!-- Side Navigation Shell -->
+<aside class="w-64 h-screen fixed left-0 top-0 bg-[#0B0F19] flex flex-col z-50 shadow-sm border-r border-outline-variant">
+<div class="p-6 flex items-center gap-3">
+<div class="w-8 h-8 bg-[#E53935] flex items-center justify-center rounded-lg shadow-lg">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: &quot;FILL&quot; 1;">local_fire_department</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-white leading-none">Celer</h1>
+<p class="text-[10px] text-on-secondary-fixed-variant uppercase tracking-widest mt-1">Logistics Platform</p>
+</div>
+</div>
+<nav class="flex-1 mt-4 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-primary-fixed bg-primary-container/10 border-l-4 border-primary duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">dashboard</span>
+<span class="">Inicio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-fixed-variant hover:text-white hover:bg-white/5 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="">Mapa en Vivo</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-fixed-variant hover:text-white hover:bg-white/5 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="">Gestión de Repartidores</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-secondary-fixed-variant hover:text-white hover:bg-white/5 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">warning</span>
+<span class="">Incidencias y Alertas</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<button class="w-full py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg transition-colors font-label-md text-label-md">
+                Soporte Técnico
+            </button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-64 flex flex-col h-screen overflow-hidden">
+<!-- Top App Bar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface flex justify-between items-center px-8 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-body-md">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Buscar órdenes, repartidores o locales..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-[#E53935] hover:bg-[#C62828] text-white px-4 py-2 rounded-lg font-label-md text-label-md transition-transform active:scale-95 shadow-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    + Agregar Nueva Orden
+                </button>
+<div class="flex items-center gap-3">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#FF9800] rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-1 border-2 border-outline-variant rounded-full overflow-hidden hover:border-primary transition-colors">
+<img class="w-8 h-8 rounded-full" data-alt="A professional headshot of a logistics manager with a clean, confident look, photographed in a modern corporate setting with soft ambient lighting and a shallow depth of field, adhering to a high-end SaaS visual standard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHFrhXf-uOBDdIJVOLxzE9JTp_pQcVRDuNWvbU4fzZP3-PjJ79FgiIF7H1gd2AgQ3wdvVapPVGuLvCThIlWYt9F7P0TFokXnxVbOhcCFdJN9aH1rDTpRz07IYlYbP0OQ6Dho7a75SsYrq8vNdpXZhZOMpAWpRworddDEx3S0xVj5yl1BU4Rqz9t-TsRmdE_6FUfoyaUT7wCGOuyfxWRjOynH3b9hajoRMswnDjExB2tg7PMPeP">
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+<!-- Metrics Row -->
+<div class="grid grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-5 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Pedidos Activos</span>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg text-on-surface">1,284</span>
+<span class="text-primary text-label-md font-bold">+12% ↑</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Repartidores en Línea</span>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg text-on-surface">156</span>
+<span class="text-[#FF9800] text-label-md font-bold">Cap: 84%</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-outline-variant shadow-sm flex flex-col gap-2">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Listos para Recoger</span>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg text-on-surface">42</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[10px] font-bold">ALTA CARGA</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border-2 border-[#E53935] shadow-sm flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-[#E53935]/5 rounded-bl-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[#E53935]/20 text-[40px]">warning</span>
+</div>
+<span class="text-[#E53935] font-label-md text-label-md uppercase tracking-wider font-bold">Pedidos Retrasados</span>
+<div class="flex items-baseline justify-between">
+<span class="font-display-lg text-display-lg text-[#E53935]">18</span>
+<span class="text-[#E53935] text-label-md font-bold">Crítico</span>
+</div>
+</div>
+</div>
+<!-- Kanban + Map Split View -->
+<div class="flex gap-8 h-[calc(100vh-320px)]">
+<!-- Kanban Section -->
+<div class="flex-1 flex gap-4 overflow-x-auto pb-4 custom-scrollbar">
+<!-- Col: Pendiente -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 px-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                Pendiente <span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-md">12</span>
+</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_horiz</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-white p-4 rounded-lg border border-outline-variant order-card-hover transition-all duration-200 cursor-grab active:cursor-grabbing" style="border-color: rgb(194, 198, 214);">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary font-bold text-label-md">#CLR-1042</span>
+<span class="text-on-surface-variant text-[11px]">hace 2m</span>
+</div>
+<h4 class="font-bold text-on-surface text-body-md">Burger King - Gran Vía</h4>
+<p class="text-on-surface-variant text-body-sm mt-1 truncate">Calle de la Princesa, 2, 28008 Madrid</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#FF9800]"></span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase">Normal</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-lg border border-outline-variant order-card-hover transition-all duration-200" style="border-color: rgb(194, 198, 214);">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary font-bold text-label-md">#CLR-1043</span>
+<span class="text-on-surface-variant text-[11px]">hace 5m</span>
+</div>
+<h4 class="font-bold text-on-surface text-body-md">Sushi Club</h4>
+<p class="text-on-surface-variant text-body-sm mt-1 truncate">Paseo de la Castellana, 102</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#FF9800]"></span>
+<span class="text-[11px] font-bold text-on-surface-variant uppercase">Normal</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Col: En Preparación -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 px-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                En Preparación <span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-md">8</span>
+</h3>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-white p-4 rounded-lg border-l-4 border-l-[#FF9800] border-y border-r border-outline-variant order-card-hover transition-all duration-200" style="border-color: rgb(194, 198, 214);">
+<div class="flex justify-between items-start mb-2">
+<span class="text-primary font-bold text-label-md">#CLR-1038</span>
+<span class="text-[#FF9800] font-bold text-[11px]">12m transcurridos</span>
+</div>
+<h4 class="font-bold text-on-surface text-body-md">Pizzería Napoli</h4>
+<p class="text-on-surface-variant text-body-sm mt-1 truncate">Calle Mayor, 15, Madrid</p>
+</div>
+</div>
+</div>
+<!-- Col: Listo para Recoger -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 px-2">
+
+</div>
+<div class="flex flex-col gap-3">
+
+</div>
+</div>
+<!-- Col: En Camino -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 px-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                En Camino <span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-md">24</span>
+</h3>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-white p-4 rounded-lg border border-2 border-[#E53935] order-card-hover shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[#E53935] font-bold text-label-md">RETRASADO</span>
+<span class="text-[#E53935] font-bold text-[11px]">35m - Crítico</span>
+</div>
+<h4 class="font-bold text-on-surface text-body-md">Kebab King</h4>
+<p class="text-on-surface-variant text-body-sm mt-1">Repartidor: Juan Pérez</p>
+<div class="mt-2 h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-[#E53935] w-[90%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Col: Entregado -->
+<div class="kanban-column flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-outline-variant pb-3 px-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+                                Entregado <span class="bg-surface-container-high px-2 py-0.5 rounded-full text-label-md">142</span>
+</h3>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Map & Alerts -->
+<div class="w-80 flex flex-col gap-6">
+<!-- Mini Map -->
+<div class="bg-white rounded-lg border border-outline-variant overflow-hidden shadow-sm flex flex-col h-1/2">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest text-on-surface">Mapa en Tiempo Real</span>
+<span class="material-symbols-outlined text-primary text-[18px]">open_in_new</span>
+</div>
+<div class="flex-1 relative">
+<!-- Simulated Map Placeholder -->
+<div class="absolute inset-0 bg-[#E2E8F0]" data-alt="A detailed digital map interface showing a top-down view of a modern city like Madrid. The map features subtle street lines, parks in soft green, and distinct colored pins representing delivery drivers. The pins are glowing circles in primary blue and warm orange, creating a sense of live activity and high-tech monitoring. The aesthetic is clean and corporate." style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBbcd16GaQHdjY_BFy6o71TYjSSU-ugbViv-dUy6Hsk-jIBKfxbheY8DaJPtJ0_mznZ9_cOOQmX6XznwRxAmUAz_84BvJ43UbfXZ7AXD2jtnu3FJnATyCwJ_dg1t2z4S2lpGQTvCMOSCNgwvvRJOFFc9x8w2iG4twJPFeeyL8tR4VKOW6QSbiSQdQXUkgxISbdEkRywYsMiTSHigm1pvGgMBM-PhStG38KBXM4Z3wBGR_jx3p73&quot;);"></div>
+<div class="hidden" data-location="Madrid"></div>
+<!-- Map Overlay Pins -->
+<div class="absolute top-1/2 left-1/3 w-6 h-6 bg-primary rounded-full border-2 border-white shadow-lg animate-bounce flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: &quot;FILL&quot; 1;">electric_moped</span>
+</div>
+<div class="absolute top-1/4 right-1/4 w-6 h-6 bg-[#FF9800] rounded-full border-2 border-white shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]" style="font-variation-settings: &quot;FILL&quot; 1;">person_pin_circle</span>
+</div>
+</div>
+</div>
+<!-- Recent Alerts -->
+<div class="bg-white rounded-lg border border-outline-variant shadow-sm flex flex-col h-1/2 overflow-hidden">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface">
+<span class="font-label-md text-label-md font-bold uppercase tracking-widest text-[#E53935]">Alertas Recientes</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">history</span>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+<div class="flex gap-3 items-start border-b border-outline-variant pb-3 last:border-0">
+<div class="w-8 h-8 rounded-full bg-[#E53935]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#E53935] text-[18px]">traffic</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Atasco en M-30</p>
+<p class="text-[11px] text-on-surface-variant">Retraso estimado de +15 min en entregas Zona Norte.</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-bold">hace 5 min</p>
+</div>
+</div>
+<div class="flex gap-3 items-start border-b border-outline-variant pb-3 last:border-0">
+<div class="w-8 h-8 rounded-full bg-[#FF9800]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#FF9800] text-[18px]">bolt</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Pico de Demanda</p>
+<p class="text-[11px] text-on-surface-variant">Demanda un 40% superior a lo previsto en Centro.</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-bold">hace 12 min</p>
+</div>
+</div>
+<div class="flex gap-3 items-start border-b border-outline-variant pb-3 last:border-0">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">person_off</span>
+</div>
+<div>
+<p class="text-body-sm font-bold text-on-surface">Baja de Repartidor</p>
+<p class="text-[11px] text-on-surface-variant">Juan R. se ha desconectado por avería mecánica.</p>
+<p class="text-[10px] text-outline mt-1 uppercase font-bold">hace 24 min</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interactions for the Kanban cards
+        document.querySelectorAll('.order-card-hover').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = '#0058be';
+            });
+            card.addEventListener('mouseleave', () => {
+                if(!card.classList.contains('border-[#E53935]')) {
+                    card.style.borderColor = '#c2c6d6';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

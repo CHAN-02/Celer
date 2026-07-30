@@ -1,0 +1,346 @@
+<!DOCTYPE html><html class="light" lang="es" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Celer | Control de Entregas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#111c2d",
+                    "tertiary": "#924700",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "on-surface-variant": "#424754",
+                    "on-background": "#191b23",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#2e3038",
+                    "surface-container": "#ecedf7",
+                    "secondary": "#545f73",
+                    "on-primary-fixed-variant": "#004395",
+                    "on-surface": "#191b23",
+                    "primary-fixed": "#d8e2ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "surface-bright": "#f9f9ff",
+                    "surface-variant": "#e1e2ec",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#bcc7de",
+                    "on-secondary-fixed-variant": "#3c475a",
+                    "surface-dim": "#d8d9e3",
+                    "primary-container": "#2170e4",
+                    "surface-container-high": "#e6e7f2",
+                    "on-secondary-container": "#586377",
+                    "on-primary-container": "#fefcff",
+                    "on-tertiary-fixed": "#311400",
+                    "on-tertiary": "#ffffff",
+                    "surface-tint": "#005ac2",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-low": "#f2f3fd",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#b75b00",
+                    "secondary-fixed": "#d8e3fb",
+                    "error-container": "#ffdad6",
+                    "tertiary-fixed": "#ffdcc6",
+                    "secondary-container": "#d5e0f8",
+                    "inverse-on-surface": "#eff0fa",
+                    "background": "#f9f9ff",
+                    "surface": "#f9f9ff",
+                    "inverse-primary": "#adc6ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c2c6d6",
+                    "outline": "#727785",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#001a42",
+                    "surface-container-highest": "#e1e2ec",
+                    "primary": "#0058be",
+                    "celer-brand": "#0B0F19",
+                    "celer-accent": "#E53935"
+            },
+            "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "gutter": "16px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "32px",
+                    "xs": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["18px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .transition-opacity-custom {
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        .gradient-mesh {
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(220,100%,15%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(220,100%,10%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(220,100%,15%,1) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-low font-body-md overflow-hidden">
+<div class="flex min-h-screen w-full">
+<!-- Left Side: Brand Panel -->
+<div class="hidden lg:flex lg:w-1/2 gradient-mesh relative items-center justify-center p-xl overflow-hidden">
+<!-- Decorative atmospheric elements -->
+<div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-container rounded-full blur-[120px]"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-celer-accent rounded-full blur-[120px]"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center max-w-lg">
+<!-- Branding Container -->
+<div class="mb-lg animate-fade-in transform transition duration-1000">
+<div class="bg-surface-container-lowest/10 backdrop-blur-md p-md rounded-xl inline-block mb-md border border-white/10">
+<img class="w-32 h-32 object-contain drop-shadow-2xl" data-alt="A stylized glowing orange and yellow flame logo for a logistics brand named Celer, set against a dark midnight blue background. The flame has elegant, smooth curves suggesting speed and efficiency, rendered in a high-quality 3D minimalist vector style with subtle gradients." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkPTYjkTqCFyjFsnf81ASx0B5HM2vtMuYkgsRYV4KGclC1yyJBLmynH_V3jGKob0dV4p4l_vxznfGFNimGpSsV25JEtQ2MiMcnq4FsOPTVXYw2i3SLBiJqyYxcYQ9kaw_rtCvPFGv5ljN2XOWQ3cGOSA2Y93buPK4D6akW1mnnRRtr3WD3DwFlZRBrx2wbGKUhmGbs1QDzmORTTv2twKfydg7_24hdKGcb-_6EnSjGledEAoTA">
+</div>
+<h1 class="font-display-lg text-white text-[64px] tracking-tight font-black mb-sm">Celer</h1>
+<p class="font-headline-sm text-white/80 leading-relaxed max-w-md mx-auto">
+                        Control total de tus entregas y pedidos en tiempo real
+                    </p>
+</div>
+<!-- Feature Pills -->
+<div class="flex flex-wrap justify-center gap-base mt-xl opacity-60">
+<span class="px-md py-xs bg-white/10 rounded-full text-label-sm text-white border border-white/10">Logística 4.0</span>
+<span class="px-md py-xs bg-white/10 rounded-full text-label-sm text-white border border-white/10">Tiempo Real</span>
+<span class="px-md py-xs bg-white/10 rounded-full text-label-sm text-white border border-white/10">Optimización</span>
+</div>
+</div>
+<!-- Absolute Footer Text -->
+<div class="absolute bottom-md left-md">
+<p class="text-white/30 text-label-sm">© 2024 Celer Logistics Solutions S.A.</p>
+</div>
+</div>
+<!-- Right Side: Auth Form -->
+<div class="w-full lg:w-1/2 bg-surface-container-lowest flex items-center justify-center p-md lg:p-xl relative overflow-y-auto">
+<!-- Mobile Brand Header (Visible only on small screens) -->
+<div class="absolute top-md left-md lg:hidden flex items-center gap-sm">
+<div class="w-10 h-10 bg-celer-brand rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[24px]">speed</span>
+</div>
+<span class="font-headline-sm text-celer-brand">Celer</span>
+</div>
+<div class="w-full max-w-md space-y-xl py-xl">
+<!-- Header Text -->
+<div class="text-center lg:text-left">
+<h2 class="font-display-lg text-on-surface mb-xs" id="form-title">Bienvenido de nuevo</h2>
+<p class="text-on-surface-variant font-body-md" id="form-subtitle">Ingresa tus credenciales para acceder al sistema.</p>
+</div>
+<!-- Tabs Switcher -->
+<div class="bg-surface-container-low p-xs rounded-lg flex gap-xs">
+<button class="flex-1 py-sm rounded-DEFAULT text-label-md transition-all bg-surface-container-lowest text-on-surface shadow-sm font-bold" id="tab-login" onclick="switchForm('login')">
+                        Iniciar Sesión
+                    </button>
+<button class="flex-1 py-sm rounded-DEFAULT text-label-md transition-all text-on-surface-variant hover:bg-surface-container-high font-medium" id="tab-register" onclick="switchForm('register')">
+                        Registrarse
+                    </button>
+</div>
+<!-- Forms Container -->
+<div class="relative min-h-[380px]">
+<!-- Login Form -->
+<form class="space-y-lg transition-opacity-custom opacity-100 scale-100" id="login-form">
+<div class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block" for="email">Correo electrónico</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-xl pr-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md placeholder:text-outline/50" id="email" placeholder="nombre@empresa.com" type="email">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block" for="password">Contraseña</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-xl pr-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary transition-all text-body-md placeholder:text-outline/50" id="password" placeholder="••••••••" type="password">
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary h-4 w-4" type="checkbox">
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Recordar mis datos</span>
+</label>
+<a class="text-body-sm font-semibold text-primary hover:underline underline-offset-4 transition-all" href="#">¿Olvidaste tu contraseña?</a>
+</div>
+<button class="w-full bg-[#E53935] hover:bg-[#D32F2F] active:scale-[0.98] transition-all text-white py-md rounded-full font-bold shadow-lg shadow-error/20 flex items-center justify-center gap-sm" type="submit">
+                            Entrar al Sistema
+                            <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Registration Form (Hidden by default) -->
+<form class="hidden space-y-md transition-opacity-custom opacity-0 scale-95 absolute inset-0" id="register-form">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block">Nombre completo</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+<input class="w-full pl-xl pr-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary text-body-md placeholder:text-outline/50" placeholder="Tu nombre" type="text">
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block">Correo electrónico</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-xl pr-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary text-body-md placeholder:text-outline/50" placeholder="nombre@empresa.com" type="email">
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block">Contraseña</label>
+<input class="w-full px-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary text-body-md" placeholder="••••••••" type="password">
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-on-surface-variant block">Rol</label>
+<select class="w-full px-md py-md rounded-lg border-outline-variant bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:border-primary text-body-md appearance-none">
+<option value="admin">Administrador</option>
+<option value="store">Encargado de Tienda</option>
+</select>
+</div>
+</div>
+<div class="pt-md">
+<button class="w-full bg-[#E53935] hover:bg-[#D32F2F] active:scale-[0.98] transition-all text-white py-md rounded-full font-bold shadow-lg shadow-error/20" type="submit">
+                                Crear Cuenta
+                            </button>
+</div>
+<p class="text-center text-body-sm text-on-surface-variant mt-md">
+                            Al registrarte, aceptas nuestros <a class="text-primary hover:underline" href="#">Términos y Condiciones</a>.
+                        </p>
+</form>
+</div>
+<!-- Third Party Login -->
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant"></div>
+</div>
+<div class="relative flex justify-center text-label-md">
+
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+
+
+</div>
+</div>
+</div>
+</div>
+<script>
+        function switchForm(type) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+
+            const activeClass = "bg-surface-container-lowest text-on-surface shadow-sm font-bold";
+            const inactiveClass = "text-on-surface-variant hover:bg-surface-container-high font-medium";
+
+            if (type === 'login') {
+                // Update UI state
+                loginForm.classList.remove('hidden');
+                setTimeout(() => {
+                    loginForm.classList.remove('opacity-0', 'scale-95');
+                    loginForm.classList.add('opacity-100', 'scale-100');
+                }, 50);
+                
+                registerForm.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => registerForm.classList.add('hidden'), 400);
+
+                tabLogin.className = `flex-1 py-sm rounded-DEFAULT text-label-md transition-all ${activeClass}`;
+                tabRegister.className = `flex-1 py-sm rounded-DEFAULT text-label-md transition-all ${inactiveClass}`;
+                
+                title.innerText = "Bienvenido de nuevo";
+                subtitle.innerText = "Ingresa tus credenciales para acceder al sistema.";
+            } else {
+                // Update UI state
+                registerForm.classList.remove('hidden');
+                setTimeout(() => {
+                    registerForm.classList.remove('opacity-0', 'scale-95');
+                    registerForm.classList.add('opacity-100', 'scale-100');
+                }, 50);
+
+                loginForm.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => loginForm.classList.add('hidden'), 400);
+
+                tabRegister.className = `flex-1 py-sm rounded-DEFAULT text-label-md transition-all ${activeClass}`;
+                tabLogin.className = `flex-1 py-sm rounded-DEFAULT text-label-md transition-all ${inactiveClass}`;
+
+                title.innerText = "Únete a Celer";
+                subtitle.innerText = "Comienza a optimizar tu flujo de logística hoy mismo.";
+            }
+        }
+
+        // Form submission micro-interaction
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('button[type="submit"]');
+                const originalText = btn.innerHTML;
+                
+                btn.disabled = true;
+                btn.innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Procesando...`;
+                
+                setTimeout(() => {
+                    btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> Éxito`;
+                    btn.classList.replace('bg-[#E53935]', 'bg-success');
+                    setTimeout(() => {
+                        btn.disabled = false;
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('bg-success');
+                        btn.classList.add('bg-[#E53935]');
+                    }, 2000);
+                }, 1500);
+            });
+        });
+    </script>
+
+
+</body></html>
